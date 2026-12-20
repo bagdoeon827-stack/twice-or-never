@@ -1,0 +1,559 @@
+{
+  "node": "v22.23.5",
+  "tzdata": "2026f",
+  "ranOn": "2026-12-20",
+  "totals": {
+    "tests": 71,
+    "passed": 71,
+    "failed": 0,
+    "skipped": 0,
+    "checks": 24123
+  },
+  "fixtures": {
+    "croniter": {
+      "madeWith": "croniter 8.0.1, Python 3.13.18",
+      "expressions": 5000,
+      "fireTimes": 30000
+    },
+    "zoneinfo": {
+      "madeWith": "Python 3.13.18 zoneinfo, tzdata 2026f",
+      "zones": 599,
+      "zonesWithChanges": 201,
+      "transitions": 2313
+    },
+    "robfig": {
+      "madeWith": "github.com/robfig/cron/v3 v3.0.1 (commit ccba498c397bb90a9c84945bbb0f7af2d72b6309), go1.24.7, tzdata 2026f",
+      "parsedExpressions": 3000,
+      "acceptedExpressions": 2774,
+      "zones": 27,
+      "windows": 90,
+      "chains": 5850,
+      "activations": 28361
+    },
+    "systemd": {
+      "madeWith": "systemd 255 (255.4-1ubuntu8.19), tzdata 2026f",
+      "combinations": 5940,
+      "failedInSystemd": 33,
+      "chainsCompared": 5907,
+      "elapseTimes": 28016
+    }
+  },
+  "suites": [
+    {
+      "name": "Cron parser",
+      "tests": [
+        {
+          "name": "lists, ranges, steps and names",
+          "status": "passed",
+          "checks": 6,
+          "note": null
+        },
+        {
+          "name": "7 and 0 are both Sunday in the Vixie family",
+          "status": "passed",
+          "checks": 8,
+          "note": null
+        },
+        {
+          "name": "day of month OR day of week, unless one of them is a star",
+          "status": "passed",
+          "checks": 4,
+          "note": null
+        },
+        {
+          "name": "macros expand per dialect",
+          "status": "passed",
+          "checks": 11,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Dialect differences",
+      "tests": [
+        {
+          "name": "7 for Sunday is rejected where the parser stops at 6",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "a step on a single number",
+          "status": "passed",
+          "checks": 4,
+          "note": null
+        },
+        {
+          "name": "question mark, random range, range ending at 0",
+          "status": "passed",
+          "checks": 6,
+          "note": null
+        },
+        {
+          "name": "when a stepped star still counts as \"any day\"",
+          "status": "passed",
+          "checks": 4,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Error messages",
+      "tests": [
+        {
+          "name": "name the field and point at the offending text",
+          "status": "passed",
+          "checks": 30,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Crontab file",
+      "tests": [
+        {
+          "name": "comments, blank lines, environment lines and the user column",
+          "status": "passed",
+          "checks": 9,
+          "note": null
+        },
+        {
+          "name": "CRON_TZ is only honoured where the scheduler honours it",
+          "status": "passed",
+          "checks": 4,
+          "note": null
+        },
+        {
+          "name": "YAML schedule lines for Kubernetes and GitHub Actions",
+          "status": "passed",
+          "checks": 4,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Cross-checks against independent implementations",
+      "tests": [
+        {
+          "name": "croniter: next fire times of random expressions",
+          "status": "passed",
+          "checks": 5000,
+          "note": null
+        },
+        {
+          "name": "the same expressions in the Vixie dialects, where the rules agree",
+          "status": "passed",
+          "checks": 2876,
+          "note": null
+        },
+        {
+          "name": "robfig/cron v3.0.1: accepted or rejected, and the exact value sets",
+          "status": "passed",
+          "checks": 3000,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Time zone transitions",
+      "tests": [
+        {
+          "name": "every zone, 2025 to 2030, against Python zoneinfo",
+          "status": "passed",
+          "checks": 1195,
+          "note": null
+        },
+        {
+          "name": "Lord Howe Island moves by 30 minutes",
+          "status": "passed",
+          "checks": 3,
+          "note": null
+        },
+        {
+          "name": "a zone without daylight saving has no transitions",
+          "status": "passed",
+          "checks": 4,
+          "note": null
+        },
+        {
+          "name": "southern hemisphere: the year starts in summer time",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "a zone that stops changing: America/Vancouver after March 2026",
+          "status": "passed",
+          "checks": 3,
+          "note": null
+        },
+        {
+          "name": "a wall time in a gap has no instant, in an overlap it has two",
+          "status": "passed",
+          "checks": 3,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "cronie",
+      "tests": [
+        {
+          "name": "clock forward: a fixed-time job in the skipped hour runs right after the jump",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "clock forward: a job with * in minute or hour is not replayed",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "clock forward: \"0 */2 * * *\" counts as a wildcard job although it runs every two hours",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "clock forward: a replayed run and a regular run in the same minute both start",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "clock back: a fixed-time job in the repeated hour is not run again",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "clock back: a wildcard job runs in both passes",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "CRON_TZ: no special handling in the job zone, so skipped and doubled",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "CRON_TZ: a fixed-time job is not started while the host clock is in its repeated hour",
+          "status": "passed",
+          "checks": 3,
+          "note": null
+        },
+        {
+          "name": "a jump of more than three hours is treated as a clock correction: nothing is replayed",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "a 30 minute change is handled the same way (Lord Howe Island)",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Debian cron",
+      "tests": [
+        {
+          "name": "clock forward: skipped jobs run soon after the change",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "clock back: jobs in the repeated time are not re-run",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "\"@hourly\" and jobs with * in hour or minute follow the new time at once",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "FreeBSD cron with -s",
+      "tests": [
+        {
+          "name": "interval disappears: the job runs at the same absolute time as in the old zone",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "interval disappears: a job that ran within the last hour works as always",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "interval disappears: a less frequent job is executed exactly once",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "interval is duplicated: not executed twice, hourly jobs run in the added hour",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "macOS cron, and FreeBSD cron with -o",
+      "tests": [
+        {
+          "name": "no special handling",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Kubernetes CronJob",
+      "tests": [
+        {
+          "name": "the library's own examples: a 2 a.m. job is skipped, a 1 a.m. job runs twice",
+          "status": "passed",
+          "checks": 6,
+          "note": null
+        },
+        {
+          "name": "the library's example for a midnight that does not exist (Sao Paulo 2018)",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "clock forward: a time in the skipped hour is not activated",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "clock back: a time in the repeated hour is activated twice",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "activation chains around real transitions, against the Go library",
+          "status": "passed",
+          "checks": 5850,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "systemd timers",
+      "tests": [
+        {
+          "name": "a wall time that does not exist is passed over",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "a wall time that occurs twice fires once, at its first occurrence",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "an hourly timer therefore has a two hour silence when clocks go back",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "cron lines are written as OnCalendar= values",
+          "status": "passed",
+          "checks": 5,
+          "note": null
+        },
+        {
+          "name": "elapse chains around real transitions, against systemd-analyze calendar",
+          "status": "passed",
+          "checks": 5909,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "GitHub Actions schedule",
+      "tests": [
+        {
+          "name": "without timezone the expression is read in UTC, which never changes",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "with timezone: a 2:30 schedule advances to 3:00",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "with timezone: the repeated hour is not documented, so the second run is marked",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "The example crontab, end to end",
+      "tests": [
+        {
+          "name": "cronie: the backup moves to 03:00, the 01:xx jobs run once, the rest is safe",
+          "status": "passed",
+          "checks": 5,
+          "note": null
+        },
+        {
+          "name": "Kubernetes: the backup does not run, the 01:xx jobs run twice",
+          "status": "passed",
+          "checks": 5,
+          "note": null
+        },
+        {
+          "name": "systemd: the 15 minute job has a 75 minute silence when clocks go back",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "GitHub Actions: UTC by default has no incidents; with timezone the repeated hour is \"not documented\"",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "every scheduler gives a result for every job it can parse",
+          "status": "passed",
+          "checks": 14,
+          "note": null
+        },
+        {
+          "name": "the same line on other schedulers",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Other zones",
+      "tests": [
+        {
+          "name": "a zone without clock changes has no incidents",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "Lord Howe Island: the half hour that does not exist",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "southern hemisphere: Sydney loses 02:30 in October and repeats it in April",
+          "status": "passed",
+          "checks": 1,
+          "note": null
+        },
+        {
+          "name": "Cairo: midnight does not exist on the night clocks go forward, so @daily is hit",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Drift view",
+      "tests": [
+        {
+          "name": "a UTC job seen from New York: 09:00 in winter, 10:00 in summer",
+          "status": "passed",
+          "checks": 3,
+          "note": null
+        },
+        {
+          "name": "a scheduler that runs in UTC: every job drifts, none has an incident",
+          "status": "passed",
+          "checks": 3,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Fixes",
+      "tests": [
+        {
+          "name": "every proposed fix was re-checked with no incidents",
+          "status": "passed",
+          "checks": 72,
+          "note": null
+        },
+        {
+          "name": "the rewritten lines for the backup job",
+          "status": "passed",
+          "checks": 4,
+          "note": null
+        },
+        {
+          "name": "a fix that would only move the problem is not offered",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        },
+        {
+          "name": "cronie: an hourly job with the hours spelled out gets the \"write * instead\" fix",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        }
+      ]
+    },
+    {
+      "name": "Exports and links",
+      "tests": [
+        {
+          "name": "the Markdown report lists every incident and fix",
+          "status": "passed",
+          "checks": 5,
+          "note": null
+        },
+        {
+          "name": "the calendar file is valid iCalendar",
+          "status": "passed",
+          "checks": 8,
+          "note": null
+        },
+        {
+          "name": "the link round-trips the whole input",
+          "status": "passed",
+          "checks": 2,
+          "note": null
+        }
+      ]
+    }
+  ]
+}
