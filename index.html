@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Twice or Never: what clock changes do to your cron jobs</title>
+    <meta
+      name="description"
+      content="Paste a crontab, pick your time zone and scheduler, and see which jobs will be skipped, doubled or moved on the nights the clocks change, with the dates and a fix."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffd500" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#result">Skip to the result</a>
+    <header class="masthead">
+      <h1 class="masthead-title">
+        <a class="wordmark" href="./" aria-label="Twice or Never">
+          <span class="wordmark-twice" data-text="Twice">Twice</span>
+          <span class="wordmark-or">or</span>
+          <span class="wordmark-never">Never</span>
+        </a>
+      </h1>
+      <p class="masthead-line">
+        Twice a year the clocks change, and a cron job set in local time runs twice, or never. Which one depends on your scheduler. Check your crontab
+        against the exact nights.
+      </p>
+      <nav class="masthead-nav" aria-label="Pages">
+        <a href="./" aria-current="page">Check a crontab</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="https://github.com/bagdoeon827-stack/twice-or-never">Source</a>
+      </nav>
+    </header>
+
+    <main class="desk">
+      <section class="sheet sheet-input" aria-labelledby="input-title">
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="input-title">Your crontab</h2>
+          <div class="sheet-actions">
+            <button type="button" class="button-strong" id="paste-own">Paste your own</button>
+            <button type="button" class="button-quiet" id="load-example">Load the example</button>
+          </div>
+        </div>
+        <p class="hint" id="editor-hint"></p>
+        <div class="editor">
+          <div class="editor-gutter" id="editor-gutter" aria-hidden="true"></div>
+          <div class="editor-main">
+            <pre class="editor-mirror" id="editor-mirror" aria-hidden="true"></pre>
+            <textarea
+              id="crontab"
+              class="editor-text"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              wrap="off"
+              rows="16"
+              aria-label="Crontab text"
+              aria-describedby="editor-hint"
+            ></textarea>
+          </div>
+        </div>
+        <ul class="line-problems" id="line-problems" aria-label="Messages about lines of the crontab" aria-live="polite"></ul>
+        <label class="check">
+          <input type="checkbox" id="user-column" />
+          <span>Lines have a user column, as in /etc/crontab and /etc/cron.d</span>
+        </label>
+
+        <fieldset class="field">
+          <legend>Scheduler</legend>
+          <div class="scheduler-list" id="scheduler-list"></div>
+          <p class="hint" id="scheduler-note"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="zone">Time zone</label>
+          <div class="zone-row">
+            <input id="zone" type="text" list="zone-list" spellcheck="false" autocomplete="off" aria-describedby="zone-note zone-error" />
+            <button type="button" class="button-quiet" id="zone-browser">Use this browser's zone</button>
+          </div>
+          <datalist id="zone-list"></datalist>
+          <p class="field-error" id="zone-error" role="alert"></p>
+          <p class="hint" id="zone-note">
+            Zone rules come from this browser's time zone data, and governments change them: check again after a rule change.
+          </p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Clock the schedule is read on</legend>
+          <div class="clock-list" id="clock-list"></div>
+        </fieldset>
+
+        <div class="field">
+          <label for="period">Period</label>
+          <select id="period"></select>
+        </div>
+
+      </section>
+
+      <section class="sheet sheet-result" id="result" aria-labelledby="result-headline" tabindex="-1">
+        <div id="result-root"></div>
+        <p class="visually-hidden" id="result-live" aria-live="polite"></p>
+        <div class="exports">
+          <p class="exports-title" id="export-title">Take the result with you</p>
+          <div class="export-row" role="group" aria-labelledby="export-title">
+            <button type="button" class="button-quiet" id="copy-markdown">Copy report as Markdown</button>
+            <button type="button" class="button-quiet" id="download-ics">Download incident dates (.ics)</button>
+            <button type="button" class="button-quiet" id="copy-link">Copy link to this check</button>
+          </div>
+          <p class="hint" id="export-status" role="status"></p>
+          <p class="hint">The link carries the crontab text in its # part, which browsers do not send to a server.</p>
+        </div>
+        <footer class="result-foot">
+          <p>
+            Every rule applied here was read in the scheduler's source code or documentation. The
+            <a href="evidence.html">Evidence page</a> lists each one with repository, file, lines and commit, and the test results.
+          </p>
+          <p id="not-covered"></p>
+        </footer>
+      </section>
+    </main>
+
+    <noscript><p class="noscript">This tool runs entirely in the browser and needs JavaScript.</p></noscript>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

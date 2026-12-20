@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evidence: Twice or Never</title>
+    <meta name="description" content="Every scheduler rule that Twice or Never applies, with the repository, file, lines and commit it was read from, and the test results." />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffd500" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="evidence-page">
+    <a class="skip-link" href="#rules">Skip to the rules</a>
+    <header class="masthead">
+      <p class="masthead-title">
+        <a class="wordmark" href="./" aria-label="Twice or Never, back to the check">
+          <span class="wordmark-twice" data-text="Twice">Twice</span>
+          <span class="wordmark-or">or</span>
+          <span class="wordmark-never">Never</span>
+        </a>
+      </p>
+      <p class="masthead-line">Where each rule comes from, how sure it is, and how the models were checked.</p>
+      <nav class="masthead-nav" aria-label="Pages">
+        <a href="./">Check a crontab</a>
+        <a href="evidence.html" aria-current="page">Evidence</a>
+        <a href="https://github.com/bagdoeon827-stack/twice-or-never">Source</a>
+      </nav>
+    </header>
+
+    <main class="sheet evidence">
+      <div class="sheet-head"><h1 class="sheet-title">Evidence</h1></div>
+
+      <section class="evidence-block">
+        <p class="evidence-lead">
+          A scheduler is in this tool only if its behaviour on the nights the clocks change was read in a primary source: its source code, its manual or
+          its official documentation. Every rule below names the repository, the commit, the file and the lines. Summaries are in this project's own
+          words; follow the links for the original text.
+        </p>
+        <p>Each rule has one of four levels:</p>
+        <ul class="level-list" id="levels"></ul>
+        <p>Where documentation and code disagree, the tool follows the code and the rule says so.</p>
+        <nav aria-label="Schedulers on this page"><ul class="contents" id="contents"></ul></nav>
+      </section>
+
+      <div id="rules"></div>
+
+      <section class="evidence-block" id="checks">
+        <h2>How the models were checked</h2>
+        <p id="test-summary">Loading the saved test results.</p>
+        <div id="fixtures"></div>
+        <p>
+          The fixtures are files in <code>tests/fixtures</code>, the programs that produced them are in <code>tools</code>, and
+          <code>node tests/run.mjs</code> repeats every comparison. The models of cronie, Debian cron and FreeBSD cron are ports of the loops in their
+          source and are tested against the examples their manuals give; they were not run against the compiled daemons.
+        </p>
+        <div class="table-scroll" id="tests"></div>
+      </section>
+
+      <section class="evidence-block" id="sources-read">
+        <h2>Sources read</h2>
+        <div class="table-scroll" id="sources"></div>
+        <p>
+          Debian's own repository was not reachable from the build environment. Its cron packaging was read from the deepin-community mirror on GitHub,
+          whose changelog shows Debian's 3.0pl1-162 with one rebuild entry on top.
+        </p>
+      </section>
+
+      <section class="evidence-block" id="limits-block">
+        <h2>Limits</h2>
+        <ul class="bullet-list" id="limits"></ul>
+      </section>
+
+      <section class="evidence-block" id="not-covered-block">
+        <h2>Not covered</h2>
+        <p>These schedulers are left out because their behaviour was not verified in a primary source:</p>
+        <ul class="bullet-list" id="not-covered"></ul>
+      </section>
+    </main>
+
+    <noscript><p class="noscript">This page is built in the browser from the rule register in src/evidence.js and needs JavaScript.</p></noscript>
+    <script type="module" src="src/evidence-page.js"></script>
+  </body>
+</html>
